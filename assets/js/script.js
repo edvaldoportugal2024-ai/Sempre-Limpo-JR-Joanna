@@ -97,7 +97,7 @@ async function enviarParaBackend(dados){
       .then(function(blob){
         var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
         a.download="proposta-sempre-limpa-jr.pdf"; a.click();
-        errorBox.textContent="Proposta em PDF gerada e descarregada. Para confirmar o servico, assine e devolva para joannaportugal.2024@gmail.com ou envie por WhatsApp.";
+        errorBox.textContent="Pedido registado em PDF para a Sempre Limpa JR. Entraremos em contacto para confirmar valores e enviar a proposta final.";
         errorBox.classList.add("show");
       })
       .catch(function(){ abrirMailto(); });
