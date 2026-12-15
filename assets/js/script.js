@@ -52,7 +52,7 @@ async function enviarParaBackend(dados){
 
   function buildMessage(){
     var lines = [
-      "Olá, Sempre Limpa JR! Gostaria de pedir um orçamento de limpeza.",
+      "Olá, Sempre Limpo JR! Gostaria de pedir um orçamento de limpeza.",
       "",
       "Nome / Empresa: " + val("f-nome"),
       "Tipo de espaço: " + val("f-tipo"),
@@ -97,7 +97,7 @@ async function enviarParaBackend(dados){
       .then(function(blob){
         var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
         a.download="proposta-sempre-limpa-jr.pdf"; a.click();
-        errorBox.textContent="Pedido registado em PDF para a Sempre Limpa JR. Entraremos em contacto para confirmar valores e enviar a proposta final.";
+        errorBox.textContent="Pedido registado em PDF para a Sempre Limpo JR. Entraremos em contacto para confirmar valores e enviar a proposta final.";
         errorBox.classList.add("show");
       })
       .catch(function(){ abrirMailto(); });
