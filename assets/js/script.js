@@ -1,5 +1,6 @@
 // Integração backend (opcional): mude para true apenas depois de configurar
-// a variável ORCAMENTO_WEBHOOK_URL no Vercel (ver README.md).
+// RESEND_API_KEY + EMAIL_FROM no Vercel, para o botão de e-mail enviar o
+// PDF da proposta pelo servidor (ver README.md).
 const BACKEND_ATIVO = false;
 async function enviarParaBackend(dados){
   if(!BACKEND_ATIVO) return {ok:false, motivo:'backend-nao-configurado'};
@@ -77,14 +78,38 @@ async function enviarParaBackend(dados){
     window.open(url, "_blank", "noopener");
   });
 
+  function collectData(){
+    return {
+      nome: val("f-nome"), contacto: val("f-contacto"), tipo: val("f-tipo"),
+      localidade: val("f-localidade"), frequencia: val("f-frequencia"),
+      area: val("f-area"), horario: val("f-horario"),
+      servicos: [].map.call(form.querySelectorAll("input[name=servicos]:checked"),function(i){return i.value;}),
+      produtos: val("f-produtos"), mensagem: val("f-mensagem")
+    };
+  }
+
   document.getElementById("send-mail").addEventListener("click", function(){
     if(!validate()) return;
+    var dados=collectData();
+    dados.servicos=(dados.servicos||[]).join(", ");
+    fetch("/api/orcamento",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)})
+      .then(function(r){ if(!r.ok) throw new Error("api"); return r.blob(); })
+      .then(function(blob){
+        var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+        a.download="proposta-sempre-limpa-jr.pdf"; a.click();
+        errorBox.textContent="Proposta em PDF gerada e descarregada. Para confirmar o servico, assine e devolva para joannaportugal.2024@gmail.com ou envie por WhatsApp.";
+        errorBox.classList.add("show");
+      })
+      .catch(function(){ abrirMailto(); });
+  });
+
+  function abrirMailto(){
     var subject = "Pedido de orçamento — " + val("f-tipo") + " em " + val("f-localidade") + " (Algarve)";
     var url = "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(buildMessage());
     window.location.href = url;
-  });
+  }
 
   // Clear the error as soon as the visitor fixes a required field.
   ["f-nome","f-tipo","f-localidade"].forEach(function(id){
