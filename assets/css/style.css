@@ -409,3 +409,5 @@ footer{
   .mb-wa{background:var(--green);color:#fff}
   .mb-quote{background:var(--gold);color:#231a00}
 }
+
+input[type="checkbox"]{width:20px;height:20px;min-height:0;padding:0;accent-color:#0d5c34;vertical-align:-4px;margin-right:8px}
