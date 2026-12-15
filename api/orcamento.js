@@ -1,10 +1,10 @@
 // Pedido de orçamento: gera PDF da proposta e, se houver serviço de e-mail
-// configurado (RESEND_API_KEY), envia para a Sempre Limpa JR e para o cliente.
+// configurado (RESEND_API_KEY), envia para a Sempre Limpo JR e para o cliente.
 // Sem chave, devolve o PDF para descarregar — nada é simulado.
 function esc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,c=>({'á':'a','à':'a','â':'a','ã':'a','é':'e','ê':'e','í':'i','ó':'o','ô':'o','õ':'o','ú':'u','ç':'c','Á':'A','À':'A','Â':'A','Ã':'A','É':'E','Ê':'E','Í':'I','Ó':'O','Ô':'O','Õ':'O','Ú':'U','Ç':'C','—':'-','–':'-'}[c]||''));}
 function gerarPdf(d){
   const linhas=[
-    ['Sempre Limpa JR',20],['Servicos Profissionais de Limpeza - Algarve',11],
+    ['Sempre Limpo JR',20],['Servicos Profissionais de Limpeza - Algarve',11],
     ['Cuidamos do seu espaco com qualidade, organizacao e confianca.',11],['',11],
     ['Proposta / Pedido de Orcamento',16],['',11],
     ['Nome / Empresa: '+(d.nome||''),12],['Contacto: '+(d.contacto||'-'),12],
@@ -16,7 +16,7 @@ function gerarPdf(d){
     ['Condicoes: orcamento final confirmado apos avaliacao do espaco.',11],
     ['Para confirmar o servico, responda a este e-mail ou assine abaixo',11],
     ['e devolva uma copia para joannaportugal.2024@gmail.com.',11],['',11],
-    ['Contacto Sempre Limpa JR: +351 960 457 120',12],['',11],['',11],
+    ['Contacto Sempre Limpo JR: +351 960 457 120',12],['',11],['',11],
     ['Assinatura do cliente: ________________________________',12],['',11],
     ['Data: ____/____/________',12]
   ];
@@ -45,10 +45,10 @@ export default async function handler(req,res){
   let emailEnviado=false;
   if(chave){
     const destinatarios=['joannaportugal.2024@gmail.com'];
-    // PDF vai só para a Joana; ela decide depois enviar a proposta ao cliente.
+    // PDF vai só para a Joanna; ela decide depois enviar a proposta ao cliente.
     const r=await fetch('https://api.resend.com/emails',{method:'POST',
       headers:{Authorization:`Bearer ${chave}`,'Content-Type':'application/json'},
-      body:JSON.stringify({from:process.env.EMAIL_FROM||'Sempre Limpa JR <onboarding@resend.dev>',
+      body:JSON.stringify({from:process.env.EMAIL_FROM||'Sempre Limpo JR <onboarding@resend.dev>',
         to:destinatarios,subject:`Pedido de orcamento - ${d.tipo} em ${d.localidade}`,
         text:`Novo pedido de orcamento de ${d.nome}. Proposta em PDF em anexo.`,
         attachments:[{filename:'proposta-sempre-limpa-jr.pdf',content:pdf.toString('base64')}]})});
