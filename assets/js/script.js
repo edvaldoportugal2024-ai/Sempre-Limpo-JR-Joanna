@@ -96,3 +96,19 @@ async function enviarParaBackend(dados){
     });
   });
 })();
+
+// Menu do telemóvel
+(function(){
+  var btn=document.getElementById('menu-btn'), nav=document.getElementById('main-nav');
+  if(!btn||!nav) return;
+  function fechar(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');btn.textContent='☰';}
+  btn.addEventListener('click',function(){
+    var aberto=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',aberto?'true':'false');
+    btn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');
+    btn.textContent=aberto?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')fechar();});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target)&&e.target!==btn)fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+})();
