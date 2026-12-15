@@ -15,7 +15,7 @@ function gerarPdf(d){
     ['Detalhes: '+(d.mensagem||'-'),12],['',11],
     ['Condicoes: orcamento final confirmado apos avaliacao do espaco.',11],
     ['Para confirmar o servico, responda a este e-mail ou assine abaixo',11],
-    ['e devolva uma copia para joannaportugal.2024@gmail.com.',11],['',11],
+    ['e devolva uma copia para semprelimpo.2027@gmail.com.',11],['',11],
     ['Contacto Sempre Limpo JR: +351 960 457 120',12],['',11],['',11],
     ['Assinatura do cliente: ________________________________',12],['',11],
     ['Data: ____/____/________',12]
@@ -44,7 +44,7 @@ export default async function handler(req,res){
   const chave=process.env.RESEND_API_KEY;
   let emailEnviado=false;
   if(chave){
-    const destinatarios=['joannaportugal.2024@gmail.com'];
+    const destinatarios=['semprelimpo.2027@gmail.com'];
     // PDF vai só para a Joanna; ela decide depois enviar a proposta ao cliente.
     const r=await fetch('https://api.resend.com/emails',{method:'POST',
       headers:{Authorization:`Bearer ${chave}`,'Content-Type':'application/json'},
