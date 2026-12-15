@@ -45,7 +45,7 @@ export default async function handler(req,res){
   let emailEnviado=false;
   if(chave){
     const destinatarios=['joannaportugal.2024@gmail.com'];
-    if(d.contacto&&d.contacto.includes('@')) destinatarios.push(d.contacto.trim());
+    // PDF vai só para a Joana; ela decide depois enviar a proposta ao cliente.
     const r=await fetch('https://api.resend.com/emails',{method:'POST',
       headers:{Authorization:`Bearer ${chave}`,'Content-Type':'application/json'},
       body:JSON.stringify({from:process.env.EMAIL_FROM||'Sempre Limpa JR <onboarding@resend.dev>',
