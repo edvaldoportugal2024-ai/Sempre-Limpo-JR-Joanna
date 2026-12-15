@@ -10,7 +10,7 @@ async function enviarParaBackend(dados){
 (function(){
   "use strict";
   var PHONE_WA = "351960457120";
-  var EMAIL = "joannaportugal.2024@gmail.com";
+  var EMAIL = "semprelimpo.2027@gmail.com";
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
